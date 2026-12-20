@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SportClean Pro - Chăm Sóc & Vệ Sinh Trang Thiết Bị Thể Thao Chuyên Nghiệp</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            blue: '#0284c7',
+                            dark: '#0f172a',
+                            orange: '#f97316',
+                            green: '#10b981'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom subtle animations and utilities */
+        .hero-pattern {
+            background-color: #0f172a;
+            background-image: radial-gradient(at 0% 0%, rgba(2, 132, 199, 0.25) 0px, transparent 50%),
+                              radial-gradient(at 100% 100%, rgba(16, 185, 129, 0.15) 0px, transparent 50%);
+        }
+        .checkbox-card:checked + div {
+            border-color: #0284c7;
+            background-color: #f0f9ff;
+            color: #0369a1;
+        }
+        .checkbox-card:checked + div .check-icon {
+            opacity: 1;
+            transform: scale(1);
+        }
+    </style>
+</head>
+<body class="font-sans text-slate-800 bg-slate-50 antialiased selection:bg-sky-200 selection:text-sky-900">
+
+    <!-- HEADER / NAVIGATION BAR -->
+    <header class="sticky top-0 z-40 w-full bg-white/90 backdrop-blur-md border-b border-slate-200/80 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <a href="#" class="flex items-center gap-2.5 group">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-sky-500 to-blue-600 flex items-center justify-center text-white shadow-md shadow-sky-500/20 group-hover:scale-105 transition-transform">
+                        <i class="fa-solid fa-sparkles text-lg"></i>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="text-xl font-extrabold tracking-tight text-slate-900 leading-none">SportClean<span class="text-orange-500">Pro</span></span>
+                        <span class="text-[10px] font-semibold tracking-wider text-slate-500 uppercase mt-0.5">Chăm sóc đồ thể thao</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex items-center gap-8">
+                    <a href="#dich-vu" class="text-sm font-semibold text-slate-600 hover:text-sky-600 transition-colors">Dịch vụ</a>
+                    <a href="#quy-trinh" class="text-sm font-semibold text-slate-600 hover:text-sky-600 transition-colors">Quy trình</a>
+                    <a href="#bang-gia" class="text-sm font-semibold text-slate-600 hover:text-sky-600 transition-colors">Bảng giá</a>
+                    <a href="#danh-gia" class="text-sm font-semibold text-slate-600 hover:text-sky-600 transition-colors">Đánh giá</a>
+                </nav>
+
+                <!-- CTA Button & Mobile Menu Toggle -->
+                <div class="flex items-center gap-3">
+                    <a href="#dat-lich" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-orange-500 hover:bg-orange-600 text-white text-sm font-bold shadow-lg shadow-orange-500/25 hover:shadow-orange-500/40 transition-all transform hover:-translate-y-0.5">
+                        <i class="fa-regular fa-calendar-check"></i>
+                        <span>Đặt lịch ngay</span>
+                    </a>
+                    <button id="mobile-menu-btn" type="button" class="md:hidden p-2.5 rounded-xl text-slate-600 hover:bg-slate-100 focus:outline-none" aria-label="Mở menu">
+                        <i class="fa-solid fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Navigation Drawer -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-slate-100 px-4 pt-2 pb-4 space-y-1 shadow-lg">
+            <a href="#dich-vu" class="block px-4 py-3 rounded-xl text-base font-semibold text-slate-700 hover:bg-sky-50 hover:text-sky-600">Dịch vụ nổi bật</a>
+            <a href="#quy-trinh" class="block px-4 py-3 rounded-xl text-base font-semibold text-slate-700 hover:bg-sky-50 hover:text-sky-600">Quy trình 4 bước</a>
+            <a href="#bang-gia" class="block px-4 py-3 rounded-xl text-base font-semibold text-slate-700 hover:bg-sky-50 hover:text-sky-600">Bảng giá tham khảo</a>
+            <a href="#danh-gia" class="block px-4 py-3 rounded-xl text-base font-semibold text-slate-700 hover:bg-sky-50 hover:text-sky-600">Đánh giá khách hàng</a>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero-pattern relative overflow-hidden pt-16 pb-20 lg:pt-24 lg:pb-28 text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid lg:grid-cols-12 gap-12 items-center">
+                <!-- Hero Text -->
+                <div class="lg:col-span-7 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/20 text-sky-300 text-xs font-bold uppercase tracking-wider mb-6 backdrop-blur-sm">
+                        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                        Công nghệ UV & Ozone khử mùi 99.9%
+                    </div>
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight mb-6">
+                        Hồi Sinh Trang Thiết Bị Thể Thao <span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-400 to-emerald-400">Sạch Khuẩn & Thơm Mới</span>
+                    </h1>
+                    <p class="text-lg sm:text-xl text-slate-300 mb-8 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                        Chuyên vệ sinh, khử mùi, diệt khuẩn chuyên sâu cho giày thể thao, găng tay boxing, mũ bảo hiểm, thảm yoga, túi tập gym và bảo dưỡng thiết bị phòng tập. Nhận & giao tận nơi siêu tốc!
+                    </p>
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+                        <a href="#dat-lich" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-2xl bg-orange-500 hover:bg-orange-600 text-white font-bold text-base shadow-xl shadow-orange-500/30 transition-all transform hover:-translate-y-0.5">
+                            <i class="fa-solid fa-bolt"></i>
+                            Đặt làm ngay
+                        </a>
+                        <a href="#dich-vu" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 rounded-2xl bg-white/10 hover:bg-white/20 border border-white/20 text-white font-semibold text-base transition-all backdrop-blur-sm">
+                            Xem dịch vụ & bảng giá
+                            <i class="fa-solid fa-arrow-down text-sm"></i>
+                        </a>
+                    </div>
+
+                    <!-- Trust Badges -->
+                    <div class="mt-10 pt-8 border-t border-white/10 grid grid-cols-3 gap-4 max-w-lg mx-auto lg:mx-0">
+                        <div>
+                            <div class="text-2xl sm:text-3xl font-extrabold text-white">5,000+</div>
+                            <div class="text-xs sm:text-sm text-slate-400 mt-1">Vận động viên tin dùng</div>
+                        </div>
+                        <div>
+                            <div class="text-2xl sm:text-3xl font-extrabold text-emerald-400">24H</div>
+                            <div class="text-xs sm:text-sm text-slate-400 mt-1">Giao nhận tận nơi</div>
+                        </div>
+                        <div>
+                            <div class="text-2xl sm:text-3xl font-extrabold text-sky-400">99.9%</div>
+                            <div class="text-xs sm:text-sm text-slate-400 mt-1">Diệt khuẩn & Nấm mốc</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hero Visual Cards -->
+                <div class="lg:col-span-5 hidden lg:block">
+                    <div class="relative">
+                        <div class="absolute -inset-4 bg-gradient-to-tr from-sky-500/30 to-emerald-500/30 blur-2xl rounded-3xl"></div>
+                        <div class="relative bg-slate-800/80 border border-slate-700/80 rounded-3xl p-6 shadow-2xl backdrop-blur-md">
+                            <div class="grid grid-cols-2 gap-4">
+                                <div class="bg-slate-900/90 p-5 rounded-2xl border border-slate-700/50">
+                                    <div class="w-12 h-12 rounded-xl bg-sky-500/20 text-sky-400 flex items-center justify-center text-2xl mb-3">
+                                        <i class="fa-solid fa-shoe-prints"></i>
+                                    </div>
+                                    <h3 class="font-bold text-white">Giày Thể Thao</h3>
+                                    <p class="text-xs text-slate-400 mt-1">Chạy bộ, bóng đá, sneaker</p>
+                                </div>
+                                <div class="bg-slate-900/90 p-5 rounded-2xl border border-slate-700/50">
+                                    <div class="w-12 h-12 rounded-xl bg-orange-500/20 text-orange-400 flex items-center justify-center text-2xl mb-3">
+                                        <i class="fa-solid fa-hand-fist"></i>
+                                    </div>
+                                    <h3 class="font-bold text-white">Găng Boxing</h3>
+                                    <p class="text-xs text-slate-400 mt-1">Khử mùi mồ hôi, diệt khuẩn</p>
+                                </div>
+                                <div class="bg-slate-900/90 p-5 rounded-2xl border border-slate-700/50">
+                                    <div class="w-12 h-12 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-2xl mb-3">
+                                        <i class="fa-solid fa-helmet-safety"></i>
+                                    </div>
+                                    <h3 class="font-bold text-white">Mũ Bảo Hiểm</h3>
+                                    <p class="text-xs text-slate-400 mt-1">Đạp xe, trượt ván, moto</p>
+                                </div>
+                                <div class="bg-slate-900/90 p-5 rounded-2xl border border-slate-700/50">
+                                    <div class="w-12 h-12 rounded-xl bg-purple-500/20 text-purple-400 flex items-center justify-center text-2xl mb-3">
+                                        <i class="fa-solid fa-dumbbell"></i>
+                                    </div>
+                                    <h3 class="font-bold text-white">Thiết Bị Gym</h3>
+                                    <p class="text-xs text-slate-400 mt-1">Thảm yoga, túi tập, máy tập</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SERVICES SECTION -->
+    <section id="dich-vu" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-sky-600 font-bold text-sm uppercase tracking-wider">Dịch vụ chuyên nghiệp</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-2 mb-4">Chúng Tôi Vệ Sinh Những Gì?</h2>
+                <p class="text-slate-600 text-lg">Sử dụng dung dịch sinh học an toàn cho da và chất liệu, bảo toàn form dáng và độ bền tối đa cho thiết bị của bạn.</p>
+            </div>
+
+            <div id="bang-gia" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Service Card 1 -->
+                <div class="group bg-slate-50 rounded-3xl p-7 border border-slate-200 hover:border-sky-400 hover:shadow-xl hover:shadow-sky-500/10 transition-all duration-300 flex flex-col">
+                    <div class="flex justify-between items-start mb-5">
+                        <div class="w-14 h-14 rounded-2xl bg-sky-100 text-sky-600 flex items-center justify-center text-2xl group-hover:bg-sky-600 group-hover:text-white transition-colors">
+                            <i class="fa-solid fa-shoe-prints"></i>
+                        </div>
+                        <span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-700 text-xs font-bold">Phổ biến nhất</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-2">Giày Chạy Bộ / Bóng Đá</h3>
+                    <p class="text-slate-600 text-sm mb-6 flex-grow">Làm sạch sâu thân giày, đế giữa (midsole), dây giày và lót giày. Khử mùi hôi chân, sấy khô định hình bằng tia UV.</p>
+                    <div class="pt-5 border-t border-slate-200 flex items-center justify-between mb-5">
+                        <span class="text-xs font-medium text-slate-500">Giá tham khảo</span>
+                        <span class="text-lg font-extrabold text-sky-600">80.000đ - 120.000đ</span>
+                    </div>
+                    <button type="button" onclick="selectServiceAndScroll('Giày chạy bộ / Bóng đá')" class="w-full py-3.5 px-4 rounded-xl bg-white border-2 border-sky-600 text-sky-600 font-bold text-sm hover:bg-sky-600 hover:text-white transition-all flex items-center justify-center gap-2">
+                        <span>Đặt dịch vụ này</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+
+                <!-- Service Card 2 -->
+                <div class="group bg-slate-50 rounded-3xl p-7 border border-slate-200 hover:border-orange-400 hover:shadow-xl hover:shadow-orange-500/10 transition-all duration-300 flex flex-col">
+                    <div class="flex justify-between items-start mb-5">
+                        <div class="w-14 h-14 rounded-2xl bg-orange-100 text-orange-600 flex items-center justify-center text-2xl group-hover:bg-orange-500 group-hover:text-white transition-colors">
+                            <i class="fa-solid fa-hand-fist"></i>
+                        </div>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-2">Găng Tay Boxing / MMA</h3>
+                    <p class="text-slate-600 text-sm mb-6 flex-grow">Vệ sinh lớp da ngoài, dưỡng ẩm da chống nứt nẻ. Xử lý mùi mồ hôi đặc trưng bên trong bằng khí Ozone và tinh dầu kháng khuẩn.</p>
+                    <div class="pt-5 border-t border-slate-200 flex items-center justify-between mb-5">
+                        <span class="text-xs font-medium text-slate-500">Giá tham khảo</span>
+                        <span class="text-lg font-extrabold text-orange-600">90.000đ - 150.000đ</span>
+                    </div>
+                    <button type="button" onclick="selectServiceAndScroll('Găng tay Boxing / MMA')" class="w-full py-3.5 px-4 rounded-xl bg-white border-2 border-orange-500 text-orange-600 font-bold text-sm hover:bg-orange-500 hover:text-white transition-all flex items-center justify-center gap-2">
+                        <span>Đặt dịch vụ này</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+
+                <!-- Service Card 3 -->
+                <div class="group bg-slate-50 rounded-3xl p-7 border border-slate-200 hover:border-emerald-400 hover:shadow-xl hover:shadow-emerald-500/10 transition-all duration-300 flex flex-col">
+                    <div class="flex justify-between items-start mb-5">
+                        <div class="w-14 h-14 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center text-2xl group-hover:bg-emerald-500 group-hover:text-white transition-colors">
+                            <i class="fa-solid fa-helmet-safety"></i>
+                        </div>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-2">Mũ Bảo Hiểm Thể Thao</h3>
+                    <p class="text-slate-600 text-sm mb-6 flex-grow">Áp dụng cho mũ xe đạp, trượt ván, moto. Tháo rời đệm lót giặt hấp khử khuẩn, vệ sinh kính chắn gió và đánh bóng vỏ mũ.</p>
+                    <div class="pt-5 border-t border-slate-200 flex items-center justify-between mb-5">
+                        <span class="text-xs font-medium text-slate-500">Giá tham khảo</span>
+                        <span class="text-lg font-extrabold text-emerald-600">70.000đ - 130.000đ</span>
+                    </div>
+                    <button type="button" onclick="selectServiceAndScroll('Mũ bảo hiểm thể thao')" class="w-full py-3.5 px-4 rounded-xl bg-white border-2 border-emerald-500 text-emerald-600 font-bold text-sm hover:bg-emerald-500 hover:text-white transition-all flex items-center justify-center gap-2">
+                        <span>Đặt dịch vụ này</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+
+                <!-- Service Card 4 -->
+                <div class="group bg-slate-50 rounded-3xl p-7 border border-slate-200 hover:border-sky-400 hover:shadow-xl hover:shadow-sky-500/10 transition-all duration-300 flex flex-col">
+                    <div class="flex justify-between items-start mb-5">
+                        <div class="w-14 h-14 rounded-2xl bg-indigo-100 text-indigo-600 flex items-center justify-center text-2xl group-hover:bg-indigo-600 group-hover:text-white transition-colors">
+                            <i class="fa-solid fa-bag-shopping"></i>
+                        </div>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-2">Thảm Yoga & Túi Tập Gym</h3>
+                    <p class="text-slate-600 text-sm mb-6 flex-grow">Tẩy sạch mồ hôi, tế bào chết trên thảm TPE/PU/Cao su tự nhiên mà không làm mất độ bám. Giặt sạch mùi ẩm mốc cho túi trống gym.</p>
+                    <div class="pt-5 border-t border-slate-200 flex items-center justify-between mb-5">
+                        <span class="text-xs font-medium text-slate-500">Giá tham khảo</span>
+                        <span class="text-lg font-extrabold text-indigo-600">60.000đ - 110.000đ</span>
+                    </div>
+                    <button type="button" onclick="selectServiceAndScroll('Thảm Yoga / Túi tập Gym')" class="w-full py-3.5 px-4 rounded-xl bg-white border-2 border-indigo-600 text-indigo-600 font-bold text-sm hover:bg-indigo-600 hover:text-white transition-all flex items-center justify-center gap-2">
+                        <span>Đặt dịch vụ này</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+
+                <!-- Service Card 5 -->
+                <div class="group bg-slate-50 rounded-3xl p-7 border border-slate-200 hover:border-sky-400 hover:shadow-xl hover:shadow-sky-500/10 transition-all duration-300 flex flex-col sm:col-span-2 lg:col-span-2">
+                    <div class="flex flex-col md:flex-row md:items-center gap-6 h-full">
+                        <div class="flex-1">
+                            <div class="flex items-center gap-3 mb-4">
+                                <div class="w-14 h-14 rounded-2xl bg-slate-800 text-sky-400 flex items-center justify-center text-2xl">
+                                    <i class="fa-solid fa-dumbbell"></i>
+                                </div>
+                                <span class="px-3 py-1 rounded-full bg-sky-100 text-sky-700 text-xs font-bold">Dành cho Phòng Gym & Gia Đình</span>
+                            </div>
+                            <h3 class="text-2xl font-bold text-slate-900 mb-2">Bảo Dưỡng & Vệ Sinh Máy Tập Phòng Gym</h3>
+                            <p class="text-slate-600 text-sm mb-4">Kỹ thuật viên đến tận nơi vệ sinh, khử khuẩn ghế da máy tập, tra dầu băng tải máy chạy bộ, kiểm tra cáp tạ và vệ sinh tạ tay, thanh đòn chuyên nghiệp.</p>
+                            <div class="flex flex-wrap gap-2 text-xs font-medium text-slate-600">
+                                <span class="bg-white px-3 py-1.5 rounded-lg border border-slate-200"><i class="fa-solid fa-check text-emerald-500 mr-1.5"></i>Khử khuẩn bề mặt</span>
+                                <span class="bg-white px-3 py-1.5 rounded-lg border border-slate-200"><i class="fa-solid fa-check text-emerald-500 mr-1.5"></i>Dưỡng da ghế tập</span>
+                                <span class="bg-white px-3 py-1.5 rounded-lg border border-slate-200"><i class="fa-solid fa-check text-emerald-500 mr-1.5"></i>Tra dầu máy chạy bộ</span>
+                            </div>
+                        </div>
+                        <div class="md:w-64 bg-white rounded-2xl p-5 border border-slate-200 flex flex-col justify-between text-center">
+                            <div class="mb-4">
+                                <span class="text-xs font-medium text-slate-500 block">Giá tham khảo tận nơi</span>
+                                <span class="text-2xl font-extrabold text-slate-900">Từ 350.000đ</span>
+                                <span class="text-xs text-slate-400 block mt-1">/ lần bảo dưỡng</span>
+                            </div>
+                            <button type="button" onclick="selectServiceAndScroll('Bảo dưỡng máy tập / Thiết bị phòng Gym')" class="w-full py-3.5 px-4 rounded-xl bg-slate-900 text-white font-bold text-sm hover:bg-sky-600 transition-all flex items-center justify-center gap-2">
+                                <span>Đặt dịch vụ này</span>
+                                <i class="fa-solid fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROCESS SECTION -->
+    <section id="quy-trinh" class="py-20 bg-slate-900 text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-sky-400 font-bold text-sm uppercase tracking-wider">Quy trình chuẩn 4 bước</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold mt-2 mb-4">Chăm Sóc Tận Tâm, An Toàn Tuyệt Đối</h2>
+                <p class="text-slate-400 text-lg">Mọi thiết bị đều được chụp ảnh ghi nhận tình trạng trước và sau khi thực hiện.</p>
+            </div>
+
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8 relative">
+                <!-- Connecting Line (Desktop) -->
+                <div class="hidden lg:block absolute top-12 left-20 right-20 h-0.5 bg-slate-700/80 z-0"></div>
+
+                <!-- Step 1 -->
+                <div class="relative z-10 text-center">
+                    <div class="w-24 h-24 mx-auto rounded-3xl bg-slate-800 border border-slate-700 flex items-center justify-center text-sky-400 text-3xl mb-6 shadow-xl relative">
+                        <i class="fa-solid fa-clipboard-check"></i>
+                        <span class="absolute -top-2 -right-2 w-8 h-8 rounded-full bg-sky-500 text-white text-sm font-extrabold flex items-center justify-center shadow-md">1</span>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Tiếp Nhận & Kiểm Tra</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">Nhận đồ tại nhà hoặc cửa hàng, kiểm tra chất liệu, vết bẩn và tư vấn gói vệ sinh phù hợp nhất.</p>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="relative z-10 text-center">
+                    <div class="w-24 h-24 mx-auto rounded-3xl bg-slate-800 border border-slate-700 flex items-center justify-center text-orange-400 text-3xl mb-6 shadow-xl relative">
+                        <i class="fa-solid fa-soap"></i>
+                        <span class="absolute -top-2 -right-2 w-8 h-8 rounded-full bg-orange-500 text-white text-sm font-extrabold flex items-center justify-center shadow-md">2</span>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Giặt / Vệ Sinh Chuyên Sâu</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">Làm sạch thủ công 100% bằng dung dịch sinh học cao cấp, không gây phai màu hay bong tróc keo.</p>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="relative z-10 text-center">
+                    <div class="w-24 h-24 mx-auto rounded-3xl bg-slate-800 border border-slate-700 flex items-center justify-center text-emerald-400 text-3xl mb-6 shadow-xl relative">
+                        <i class="fa-solid fa-sun"></i>
+                        <span class="absolute -top-2 -right-2 w-8 h-8 rounded-full bg-emerald-500 text-white text-sm font-extrabold flex items-center justify-center shadow-md">3</span>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Khử Khuẩn UV & Sấy Khô</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">Đưa vào buồng chiếu tia UV/Ozone khử mùi mồ hôi tận gốc và sấy gió ấm bảo vệ form dáng.</p>
+                </div>
+
+                <!-- Step 4 -->
+                <div class="relative z-10 text-center">
+                    <div class="w-24 h-24 mx-auto rounded-3xl bg-slate-800 border border-slate-700 flex items-center justify-center text-sky-400 text-3xl mb-6 shadow-xl relative">
+                        <i class="fa-solid fa-truck-fast"></i>
+                        <span class="absolute -top-2 -right-2 w-8 h-8 rounded-full bg-sky-500 text-white text-sm font-extrabold flex items-center justify-center shadow-md">4</span>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Giao Trả Tận Nơi</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">Đóng gói cẩn thận kèm túi hút ẩm, hương thơm dịu nhẹ và giao trả đúng hẹn cho khách hàng.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BOOKING FORM SECTION -->
+    <section id="dat-lich" class="py-20 bg-slate-50">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-white rounded-3xl shadow-xl border border-slate-200/80 overflow-hidden">
+                <div class="grid md:grid-cols-12">
+                    <!-- Left Info Panel -->
+                    <div class="md:col-span-5 bg-gradient-to-br from-sky-600 to-blue-700 p-8 lg:p-10 text-white flex flex-col justify-between">
+                        <div>
+                            <span class="inline-block px-3 py-1 rounded-full bg-white/20 text-xs font-bold uppercase tracking-wider mb-4">Đặt lịch nhanh</span>
+                            <h2 class="text-3xl font-extrabold mb-4">Đặt Vệ Sinh Thiết Bị Của Bạn</h2>
+                            <p class="text-sky-100 text-sm leading-relaxed mb-8">Điền thông tin bên cạnh, nhân viên của SportClean Pro sẽ liên hệ xác nhận và đến nhận thiết bị tận nơi trong vòng 60 phút.</p>
+                            
+                            <div class="space-y-4">
+                                <div class="flex items-start gap-3">
+                                    <div class="w-9 h-9 rounded-xl bg-white/15 flex items-center justify-center flex-shrink-0">
+                                        <i class="fa-solid fa-phone text-sm"></i>
+                                    </div>
+                                    <div>
+                                        <div class="text-xs text-sky-200">Hotline hỗ trợ</div>
+                                        <div class="font-bold">0988 123 456</div>
+                                    </div>
+                                </div>
+                                <div class="flex items-start gap-3">
+                                    <div class="w-9 h-9 rounded-xl bg-white/15 flex items-center justify-center flex-shrink-0">
+                                        <i class="fa-solid fa-clock text-sm"></i>
+                                    </div>
+                                    <div>
+                                        <div class="text-xs text-sky-200">Giờ làm việc</div>
+                                        <div class="font-bold">08:00 - 21:00 (Thứ 2 - CN)</div>
+                                    </div>
+                                </div>
+                                <div class="flex items-start gap-3">
+                                    <div class="w-9 h-9 rounded-xl bg-white/15 flex items-center justify-center flex-shrink-0">
+                                        <i class="fa-solid fa-location-dot text-sm"></i>
+                                    </div>
+                                    <div>
+                                        <div class="text-xs text-sky-200">Địa chỉ cửa hàng</div>
+                                        <div class="font-bold">123 Đường Giải Phóng, Phương Liệt, Hà Nội</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mt-8 pt-6 border-t border-white/20 text-xs text-sky-100 flex items-center gap-2">
+                            <i class="fa-solid fa-shield-halved text-emerald-300 text-base"></i>
+                            <span>Cam kết bồi thường 100% nếu xảy ra hư hỏng do lỗi kỹ thuật.</span>
+                        </div>
+                    </div>
+
+                    <!-- Right Form Panel -->
+                    <div class="md:col-span-7 p-8 lg:p-10">
+                        <form id="booking-form" class="space-y-5">
+                            <!-- Họ tên & SĐT -->
+                            <div class="grid sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label for="fullName" class="block text-sm font-bold text-slate-700 mb-1.5">Họ và tên <span class="text-red-500">*</span></label>
+                                    <div class="relative">
+                                        <i class="fa-regular fa-user absolute left-3.5 top-3.5 text-slate-400"></i>
+                                        <input type="text" id="fullName" name="fullName" required placeholder="Nguyễn Văn A" class="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-300 focus:border-sky-500 focus:ring-2 focus:ring-sky-200 outline-none transition-all text-sm">
+                                    </div>
+                                </div>
+                                <div>
+                                    <label for="phone" class="block text-sm font-bold text-slate-700 mb-1.5">Số điện thoại <span class="text-red-500">*</span></label>
+                                    <div class="relative">
+                                        <i class="fa-solid fa-phone absolute left-3.5 top-3.5 text-slate-400"></i>
+                                        <input type="tel" id="phone" name="phone" required placeholder="09xx xxx xxx" class="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-300 focus:border-sky-500 focus:ring-2 focus:ring-sky-200 outline-none transition-all text-sm">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Địa chỉ -->
+                            <div>
+                                <label for="address" class="block text-sm font-bold text-slate-700 mb-1.5">Địa chỉ nhận / trả thiết bị <span class="text-red-500">*</span></label>
+                                <div class="relative">
+                                    <i class="fa-solid fa-location-dot absolute left-3.5 top-3.5 text-slate-400"></i>
+                                    <input type="text" id="address" name="address" required placeholder="Số nhà, tên đường, phường/xã, quận/huyện..." class="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-300 focus:border-sky-500 focus:ring-2 focus:ring-sky-200 outline-none transition-all text-sm">
+                                </div>
+                            </div>
+
+                            <!-- Chọn thiết bị (Checkboxes) -->
+                            <div>
+                                <label class="block text-sm font-bold text-slate-700 mb-2">Chọn thiết bị yêu cầu vệ sinh</label>
+                                <div class="grid grid-cols-2 gap-2.5">
+                                    <label class="cursor-pointer">
+                                        <input type="checkbox" name="equipment" value="Giày chạy bộ / Bóng đá" class="sr-only checkbox-card">
+                                        <div class="p-3 rounded-xl border border-slate-200 text-xs sm:text-sm font-semibold text-slate-600 flex items-center justify-between transition-all hover:border-sky-300">
+                                            <span>Giày thể thao</span>
+                                            <i class="fa-solid fa-circle-check text-sky-600 check-icon opacity-0 scale-50 transition-all"></i>
+                                        </div>
+                                    </label>
+                                    <label class="cursor-pointer">
+                                        <input type="checkbox" name="equipment" value="Găng tay Boxing / MMA" class="sr-only checkbox-card">
+                                        <div class="p-3 rounded-xl border border-slate-200 text-xs sm:text-sm font-semibold text-slate-600 flex items-center justify-between transition-all hover:border-sky-300">
+                                            <span>Găng tay Boxing</span>
+                                            <i class="fa-solid fa-circle-check text-sky-600 check-icon opacity-0 scale-50 transition-all"></i>
+                                        </div>
+                                    </label>
+                                    <label class="cursor-pointer">
+                                        <input type="checkbox" name="equipment" value="Mũ bảo hiểm thể thao" class="sr-only checkbox-card">
+                                        <div class="p-3 rounded-xl border border-slate-200 text-xs sm:text-sm font-semibold text-slate-600 flex items-center justify-between transition-all hover:border-sky-300">
+                                            <span>Mũ bảo hiểm</span>
+                                            <i class="fa-solid fa-circle-check text-sky-600 check-icon opacity-0 scale-50 transition-all"></i>
+                                        </div>
+                                    </label>
+                                    <label class="cursor-pointer">
+                                        <input type="checkbox" name="equipment" value="Thảm Yoga / Túi tập Gym" class="sr-only checkbox-card">
+                                        <div class="p-3 rounded-xl border border-slate-200 text-xs sm:text-sm font-semibold text-slate-600 flex items-center justify-between transition-all hover:border-sky-300">
+                                            <span>Thảm Yoga & Túi</span>
+                                            <i class="fa-solid fa-circle-check text-sky-600 check-icon opacity-0 scale-50 transition-all"></i>
+                                        </div>
+                                    </label>
+                                    <label class="cursor-pointer col-span-2">
+                                        <input type="checkbox" name="equipment" value="Bảo dưỡng máy tập / Thiết bị phòng Gym" class="sr-only checkbox-card">
+                                        <div class="p-3 rounded-xl border border-slate-200 text-xs sm:text-sm font-semibold text-slate-600 flex items-center justify-between transition-all hover:border-sky-300">
+                                            <span>Bảo dưỡng máy tập / Thiết bị phòng Gym</span>
+                                            <i class="fa-solid fa-circle-check text-sky-600 check-icon opacity-0 scale-50 transition-all"></i>
+                                        </div>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <!-- Ghi chú chi tiết -->
+                            <div>
+                                <label for="notes" class="block text-sm font-bold text-slate-700 mb-1.5">Chi tiết thiết bị / Tình trạng vết bẩn</label>
+                                <textarea id="notes" name="notes" rows="3" placeholder="Ví dụ: 2 đôi giày chạy bộ bị bùn đất, 1 đôi găng boxing bị mùi mồ hôi nặng..." class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-sky-500 focus:ring-2 focus:ring-sky-200 outline-none transition-all text-sm resize-none"></textarea>
+                            </div>
+
+                            <!-- Submit Button -->
+                            <button type="submit" class="w-full py-4 px-6 rounded-xl bg-orange-500 hover:bg-orange-600 text-white font-bold text-base shadow-lg shadow-orange-500/25 hover:shadow-orange-500/40 transition-all flex items-center justify-center gap-2 transform hover:-translate-y-0.5">
+                                <i class="fa-solid fa-paper-plane"></i>
+                                <span>Xác nhận đặt lịch</span>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TESTIMONIALS SECTION -->
+    <section id="danh-gia" class="py-16 bg-white border-t border-slate-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Khách Hàng Nói Gì Về Chúng Tôi?</h2>
+            </div>
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="bg-slate-50 p-6 rounded-2xl border border-slate-200">
+                    <div class="flex text-amber-400 text-sm mb-3">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="text-slate-600 text-sm mb-4">"Đôi găng boxing của mình dùng cả năm bị mùi nặng, gửi qua SportClean Pro về thơm tho sạch sẽ như mới mua, da găng mềm hơn hẳn!"</p>
+                    <div class="font-bold text-slate-900 text-sm">Trần Minh Quân</div>
+                    <div class="text-xs text-slate-500">VĐV Boxing nghiệp dư</div>
+                </div>
+                <div class="bg-slate-50 p-6 rounded-2xl border border-slate-200">
+                    <div class="flex text-amber-400 text-sm mb-3">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="text-slate-600 text-sm mb-4">"Dịch vụ giao nhận tận nơi rất tiện. Mình đặt vệ sinh 2 đôi giày chạy trail dính đầy bùn đất mà hôm sau đã nhận lại trắng tinh tươm."</p>
+                    <div class="font-bold text-slate-900 text-sm">Nguyễn Thu Hà</div>
+                    <div class="text-xs text-slate-500">Runner CLB Hà Nội Run</div>
+                </div>
+                <div class="bg-slate-50 p-6 rounded-2xl border border-slate-200">
+                    <div class="flex text-amber-400 text-sm mb-3">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="text-slate-600 text-sm mb-4">"Phòng gym bên mình thuê bảo dưỡng định kỳ máy chạy bộ và vệ sinh ghế da ở đây. Nhân viên nhiệt tình, làm việc rất chuyên nghiệp."</p>
+                    <div class="font-bold text-slate-900 text-sm">Lê Hoàng Nam</div>
+                    <div class="text-xs text-slate-500">Chủ phòng tập FitZone</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-slate-900 text-slate-300 py-12 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8 mb-8">
+                <div>
+                    <div class="flex items-center gap-2 mb-4">
+                        <div class="w-8 h-8 rounded-lg bg-sky-500 flex items-center justify-center text-white">
+                            <i class="fa-solid fa-sparkles text-sm"></i>
+                        </div>
+                        <span class="text-xl font-extrabold text-white">SportClean<span class="text-orange-500">Pro</span></span>
+                    </div>
+                    <p class="text-sm text-slate-400 leading-relaxed">Giải pháp vệ sinh và bảo dưỡng trang thiết bị thể thao chuyên nghiệp hàng đầu, giúp bạn luôn tự tin bứt phá mọi giới hạn.</p>
+                </div>
+                <div>
+                    <h4 class="text-white font-bold mb-4">Dịch vụ</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#dich-vu" class="hover:text-sky-400 transition-colors">Vệ sinh giày thể thao</a></li>
+                        <li><a href="#dich-vu" class="hover:text-sky-400 transition-colors">Khử mùi găng Boxing/MMA</a></li>
+                        <li><a href="#dich-vu" class="hover:text-sky-400 transition-colors">Giặt mũ bảo hiểm</a></li>
+                        <li><a href="#dich-vu" class="hover:text-sky-400 transition-colors">Bảo dưỡng máy tập Gym</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-white font-bold mb-4">Liên hệ</h4>
+                    <ul class="space-y-2 text-sm text-slate-400">
+                        <li><i class="fa-solid fa-location-dot w-5 text-sky-400"></i>123 Giải Phóng, Phương Liệt, Hà Nội</li>
+                        <li><i class="fa-solid fa-phone w-5 text-sky-400"></i>0988 123 456</li>
+                        <li><i class="fa-solid fa-envelope w-5 text-sky-400"></i>hotro@sportcleanpro.vn</li>
+                        <li><i class="fa-solid fa-clock w-5 text-sky-400"></i>08:00 - 21:00 hằng ngày</li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-white font-bold mb-4">Kết nối với chúng tôi</h4>
+                    <div class="flex gap-3">
+                        <a href="#" class="w-10 h-10 rounded-xl bg-slate-800 hover:bg-sky-600 flex items-center justify-center text-white transition-colors" aria-label="Facebook">
+                            <i class="fa-brands fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-xl bg-slate-800 hover:bg-pink-600 flex items-center justify-center text-white transition-colors" aria-label="Instagram">
+                            <i class="fa-brands fa-instagram"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-xl bg-slate-800 hover:bg-emerald-500 flex items-center justify-center text-white transition-colors" aria-label="TikTok">
+                            <i class="fa-brands fa-tiktok"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="pt-8 border-t border-slate-800 text-center text-xs text-slate-500">
+                © 2026 SportClean Pro. Tất cả quyền được bảo lưu.
+            </div>
+        </div>
+    </footer>
+
+    <!-- SUCCESS MODAL -->
+    <div id="success-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl transform transition-all text-center">
+            <div class="w-16 h-16 rounded-full bg-emerald-100 text-emerald-500 flex items-center justify-center text-3xl mx-auto mb-4">
+                <i class="fa-solid fa-circle-check"></i>
+            </div>
+            <h3 class="text-2xl font-extrabold text-slate-900 mb-2">Đặt Lịch Thành Công!</h3>
+            <p class="text-slate-600 text-sm mb-5">Cảm ơn bạn đã tin tưởng SportClean Pro. Chúng tôi sẽ gọi điện xác nhận trong ít phút tới.</p>
+            
+            <div class="bg-slate-50 rounded-2xl p-4 text-left text-sm space-y-2 border border-slate-200 mb-6">
+                <div><span class="font-bold text-slate-700">Họ tên:</span> <span id="modal-name" class="text-slate-600"></span></div>
+                <div><span class="font-bold text-slate-700">Số điện thoại:</span> <span id="modal-phone" class="text-slate-600"></span></div>
+                <div><span class="font-bold text-slate-700">Địa chỉ:</span> <span id="modal-address" class="text-slate-600"></span></div>
+                <div><span class="font-bold text-slate-700">Thiết bị:</span> <span id="modal-equipment" class="text-sky-600 font-semibold"></span></div>
+                <div id="modal-notes-row" class="hidden"><span class="font-bold text-slate-700">Ghi chú:</span> <span id="modal-notes" class="text-slate-600"></span></div>
+            </div>
+
+            <button type="button" onclick="closeModal()" class="w-full py-3.5 rounded-xl bg-slate-900 hover:bg-sky-600 text-white font-bold text-sm transition-colors">
+                Đóng thông báo
+            </button>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        // Toggle mobile navigation menu
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Close mobile menu when clicking a link
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // Select service checkbox and scroll smoothly to booking form
+        function selectServiceAndScroll(serviceName) {
+            const checkboxes = document.querySelectorAll('input[name="equipment"]');
+            checkboxes.forEach(cb => {
+                if (cb.value === serviceName) {
+                    cb.checked = true;
+                }
+            });
+
+            // Append hint to notes if empty
+            const notesField = document.getElementById('notes');
+            if (!notesField.value.includes(serviceName)) {
+                notesField.value = notesField.value 
+                    ? `${notesField.value}\nYêu cầu thêm: ${serviceName}` 
+                    : `Yêu cầu vệ sinh: ${serviceName}`;
+            }
+
+            // Smooth scroll to booking section
+            const bookingSection = document.getElementById('dat-lich');
+            bookingSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+            // Focus on full name input after scroll
+            setTimeout(() => {
+                document.getElementById('fullName').focus();
+            }, 600);
+        }
+
+        // Handle booking form submission
+        const bookingForm = document.getElementById('booking-form');
+        const successModal = document.getElementById('success-modal');
+
+        bookingForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const fullName = document.getElementById('fullName').value.trim();
+            const phone = document.getElementById('phone').value.trim();
+            const address = document.getElementById('address').value.trim();
+            const notes = document.getElementById('notes').value.trim();
+
+            const selectedEquipment = Array.from(document.querySelectorAll('input[name="equipment"]:checked'))
+                .map(cb => cb.value);
+
+            const equipmentText = selectedEquipment.length > 0 
+                ? selectedEquipment.join(', ') 
+                : 'Chưa chọn sẵn (xem chi tiết ghi chú)';
+
+            // Populate modal summary
+            document.getElementById('modal-name').textContent = fullName;
+            document.getElementById('modal-phone').textContent = phone;
+            document.getElementById('modal-address').textContent = address;
+            document.getElementById('modal-equipment').textContent = equipmentText;
+
+            const notesRow = document.getElementById('modal-notes-row');
+            if (notes) {
+                document.getElementById('modal-notes').textContent = notes;
+                notesRow.classList.remove('hidden');
+            } else {
+                notesRow.classList.add('hidden');
+            }
+
+            // Show modal
+            successModal.classList.remove('hidden');
+            successModal.classList.add('flex');
+
+            // Reset form
+            bookingForm.reset();
+        });
+
+        function closeModal() {
+            successModal.classList.add('hidden');
+            successModal.classList.remove('flex');
+        }
+
+        // Close modal when clicking outside card
+        successModal.addEventListener('click', (e) => {
+            if (e.target === successModal) {
+                closeModal();
+            }
+        });
+    </script>
+</body>
+</html>
